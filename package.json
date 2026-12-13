@@ -1,0 +1,14 @@
+{
+  "name": "seishub-docs",
+  "private": true,
+  "type": "module",
+  "description": "Documentation for SeisHub, served at docs.seishub.dev",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}

@@ -1,0 +1,36 @@
+# Getting started
+
+[SeisHub](https://seishub.dev) is a study site for students of FINKI (Faculty of Computer Science and Engineering, Skopje). It has quizzes for the courses, Moodle-style code problems, and tools that help you understand your own code.
+
+The site is in **English, Macedonian and Albanian**. Change the language in [Settings](./settings). A quiz can be in other languages than the site; you pick the quiz language before you start.
+
+## Courses and topics
+
+The home page lists the courses by semester. A course is split into **topics**, usually one per lecture or auditory exercise, plus topics for past papers and mock exams. Each topic holds:
+
+- **Quizzes**, grouped by type: Lecture, Laboratory, Midterm, Practical and Exam.
+- **Code problems** for that topic, marked easy, medium or hard.
+- Sometimes **materials**: formula sheets, tables or PDFs.
+
+Use the search box and the filters (semester, type, official or community, language) to find what you need. Press the star next to a course to keep it under **My courses**.
+
+## Official and community material
+
+Quizzes and problems marked **Official** come with SeisHub. **Community** ones are written by students in the [creator](../authors/) and are reviewed before they go online. Their author is shown, unless they posted anonymously.
+
+## Do I need an account?
+
+No. You can take any quiz without one, and your history is saved in your browser. Logging in with Discord adds:
+
+- your history and statistics on every device;
+- running and checking code (code problems, code questions in quizzes, the R console);
+- diagram tasks, reporting questions, and writing your own quizzes;
+- quizzes the course has limited to logged-in users.
+
+See [Account and login](./account).
+
+## Where next
+
+- [Taking a quiz](./quizzes): modes, options and the results page.
+- [Code problems](./code-problems): Run, Check and the tests.
+- [SeisCode helpers](../seiscode/): see what your program does.
