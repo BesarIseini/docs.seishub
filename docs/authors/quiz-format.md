@@ -92,7 +92,7 @@ Every question has `type`, `question` and `points`, and optionally `negativePoin
 | `diagram` | a UML drawing task: `kind`, `solution` (draw.io XML), `checklist` |
 | `web` | a web page task: `solution`, `tests`, `rubric` |
 
-The prompt from [Import with AI](./ai-import) describes every field in detail, including the web test steps and diagram checks.
+Every field of every type, with examples: [Questions reference](./reference/questions), and for the three task types [diagram, written and web](./reference/tasks).
 
 ## Content blocks
 
@@ -106,7 +106,7 @@ The prompt from [Import with AI](./ai-import) describes every field in detail, i
 {"type": "drawio", "xml": "<mxGraphModel>…</mxGraphModel>"}
 ```
 
-Also `text`, `image`, `video` and `audio`. R code blocks get a **Run** button.
+Also `text`, `image`, `video` and `audio`. R code blocks get a **Run** button. All blocks and chart kinds: [Content blocks reference](./reference/content).
 
 ## Explanations
 

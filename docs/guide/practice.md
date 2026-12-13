@@ -4,6 +4,8 @@
 
 A course's **Mock exam** builds an exam from the questions of its quizzes.
 
+![The mock exam builder: ready-made mocks, topics and quiz types, questions, minutes and mode](/img/mock-builder.png)
+
 - **Ready-made:** official mocks for the course, like "Midterm 1" or "Exam".
 - **Build your own:** pick the topics and quiz types to draw from (none picked means all), the number of questions, the minutes (0 = no time limit) and the mode. Code questions and diagram tasks can be left in or out.
 - **Presets:** save your settings under a name, e.g. "Theory midterm 1". When you're logged in they are saved to your account; otherwise in this browser. **Suggest as official** asks the admin to make your preset a ready-made mock for everyone.

@@ -11,6 +11,8 @@ Running code needs a [login](./account).
 - **Check** runs every test, the hidden ones included, and shows a Moodle-style table: green for passed, red for failed.
 - For a visible test you see the input, the expected output and yours. For a **hidden test** you only learn whether it passed.
 
+![Check results: the visible test passed, three hidden tests got a wrong answer](/img/check-failed.png)
+
 A problem is **Solved** when all tests pass. The Code page shows what you solved and what you started.
 
 ## Languages

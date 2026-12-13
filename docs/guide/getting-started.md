@@ -2,6 +2,8 @@
 
 [SeisHub](https://seishub.dev) is a study site for students of FINKI (Faculty of Computer Science and Engineering, Skopje). It has quizzes for the courses, Moodle-style code problems, and tools that help you understand your own code.
 
+![The SeisHub home page: featured quizzes, then all courses](/img/home.png)
+
 The site is in **English, Macedonian and Albanian**. Change the language in [Settings](./settings). A quiz can be in other languages than the site; you pick the quiz language before you start.
 
 ## Courses and topics
@@ -11,6 +13,8 @@ The home page lists the courses by semester. A course is split into **topics**, 
 - **Quizzes**, grouped by type: Lecture, Laboratory, Midterm, Practical and Exam.
 - **Code problems** for that topic, marked easy, medium or hard.
 - Sometimes **materials**: formula sheets, tables or PDFs.
+
+![A course opened: its topics with quizzes and code problems](/img/course-topics.png)
 
 Use the search box and the filters (semester, type, official or community, language) to find what you need. Press the star next to a course to keep it under **My courses**.
 

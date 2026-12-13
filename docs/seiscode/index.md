@@ -4,13 +4,15 @@ The SeisCode helpers show what your program does. You add a few lines to your co
 
 | Helper | What it shows | Java | Python | C++ |
 |---|---|:-:|:-:|:-:|
-| [SeisViz](./seisviz) | Snapshots of your variables and data structures | ✓ | ✓ | ✓ |
+| [SeisViz](./seisviz) | Snapshots of your variables and data structures, with `curr`/`prev` pointed at | ✓ | ✓ | ✓ |
 | [Steps](./steps) | Every line your program runs, with the variables | | ✓ | |
 | [SeisTrace](./seistrace) | Every call of a function, as a tree (recursion) | ✓ | ✓ | |
 | [SeisTime](./seistime) | How the running time grows with n: O(n), O(n²)… | ✓ | ✓ | |
 | [SeisThreads](./seisthreads) | Threads, semaphores, locks, queues and pools on a timeline | ✓ | ✓ | |
 | [SeisStreams](./seisstreams) | What each step of a stream pipeline does | ✓ | | |
 | [Class diagram](./class-diagram) | A UML class diagram of your code | ✓ | ✓ | |
+
+For worked examples, see the [tutorials](../tutorials/).
 
 ## How it works
 

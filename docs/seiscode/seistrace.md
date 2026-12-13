@@ -36,6 +36,8 @@ The **Calls** tab steps through the calls one event at a time, each call startin
 - hover a call to see its arguments by name;
 - a call that throws shows the exception.
 
+![The Calls tab for fib(5): the running calls tinted, repeated calls dashed](/img/seistrace.png)
+
 Calls with **the same arguments as an earlier call are dashed**. The summary counts them: that's the same work done again, which memoization would save. In `fib(5)` above, `fib(2)` alone is called three times.
 
 ## Details

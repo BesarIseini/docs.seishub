@@ -62,4 +62,6 @@ public class Main {
 
 The Threads tab shows `main` starting both threads and waiting for each, and the two threads taking turns on `mutex`.
 
+![The Threads tab: two threads taking turns on a semaphore, main waiting for both](/img/seisthreads.png)
+
 Only the first 4000 events are recorded.

@@ -20,4 +20,6 @@ print(gcd(48, 18))
 
 Press Visualize and step through: `a` and `b` change on each round of the loop until `b` is 0.
 
+![The Steps tab: the variables of gcd() at step 7](/img/steps.png)
+
 Only the first **1000 lines** are recorded; the rest of the program runs without steps. For a long program, pass the interesting values to [SeisViz.show](./seisviz) instead.

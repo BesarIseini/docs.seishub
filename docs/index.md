@@ -26,6 +26,9 @@ features:
   - title: SeisCode helpers
     details: Draw your data structures, trace recursion, measure how fast your code grows, see threads and streams at work, and get a class diagram of your code.
     link: /seiscode/
+  - title: Tutorials
+    details: Follow a search down a BST, find out why a solution is too slow, see what memoization saves, and catch a deadlock.
+    link: /tutorials/
   - title: Write your own
     details: Make quizzes and code problems in the creator or import them from an AI. They're reviewed before they go online.
     link: /authors/

@@ -2,6 +2,8 @@
 
 Open a quiz from its course and topic. Before it starts you choose a mode and a few options.
 
+![A quiz's start page: the three modes and the options](/img/quiz-start.png)
+
 ## Modes
 
 | Mode | What you see | Good for |
@@ -27,9 +29,13 @@ Quizzes with **code questions** are always taken whole, and checking the code ne
 
 If you leave in the middle, the quiz is kept. The home page asks whether to **continue** where you left off. Starting another quiz replaces the unfinished one (you're asked first).
 
+![Practice mode: the explanation right after answering, with a note on every option](/img/quiz-practice.png)
+
 ## Results
 
 After submitting you get your score, grade, time and a table of every question with your answer, the correct answer and the marks.
+
+![The results page: grade, score, time, and the review of every question](/img/quiz-results.png)
 
 - **Explanations** show how to get the answer, and for choice questions why each option is right or wrong.
 - **Retake questions I got wrong** starts a new attempt with only the questions that didn't get full points.

@@ -21,6 +21,8 @@ public class Main {
 
 In the Streams tab, `map` and `java` stop at `filter` (greyed: they went no further), and the three long words go on, upper-cased, into `sorted` and `collect`.
 
+![The Streams tab: each element through filter, map, sorted and collect](/img/seisstreams.png)
+
 ## Reading the picture
 
 Java runs a stream **lazily**: each element goes through the whole chain before the next one starts, until a step like `sorted()` needs all of them. The tab shows exactly that order: step through it one event at a time.

@@ -45,6 +45,8 @@ def sorting(n):
 
 After your program has run normally, Visualize calls the function with **n = 1, 2, 4, 8, …** and the **Timing** tab shows a chart and a table of the times, with the best-fitting growth ("Grows like O(n²)"). When two fit the measurements equally well, both are named.
 
+![The Timing tab for bubble sort: grows like O(n²)](/img/seistime.png)
+
 ## Helpers
 
 | Call | What it does |

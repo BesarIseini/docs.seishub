@@ -14,8 +14,9 @@ export default defineConfig({
         nav: [
             {text: "Guide", link: "/guide/getting-started", activeMatch: "/guide/"},
             {text: "SeisCode", link: "/seiscode/", activeMatch: "/seiscode/"},
+            {text: "Tutorials", link: "/tutorials/", activeMatch: "/tutorials/"},
             {text: "For authors", link: "/authors/", activeMatch: "/authors/"},
-            {text: "Discord bot", link: "/bot"},
+            {text: "Discord bot", link: "/bot/", activeMatch: "/bot/"},
             {text: "seishub.dev", link: "https://seishub.dev"},
         ],
 
@@ -51,6 +52,19 @@ export default defineConfig({
                     ],
                 },
             ],
+            "/tutorials/": [
+                {
+                    text: "Tutorials",
+                    items: [
+                        {text: "Overview", link: "/tutorials/"},
+                        {text: "Follow a search down a BST", link: "/tutorials/bst-insert"},
+                        {text: "Why is my solution too slow?", link: "/tutorials/too-slow"},
+                        {text: "Recursion and memoization", link: "/tutorials/memoization"},
+                        {text: "Find a deadlock", link: "/tutorials/deadlock"},
+                        {text: "Make a quiz from your notes", link: "/tutorials/quiz-from-notes"},
+                    ],
+                },
+            ],
             "/authors/": [
                 {
                     text: "For authors",
@@ -60,6 +74,25 @@ export default defineConfig({
                         {text: "Quiz format", link: "/authors/quiz-format"},
                         {text: "Randomised questions", link: "/authors/randomised"},
                         {text: "Code problem format", link: "/authors/problem-format"},
+                    ],
+                },
+                {
+                    text: "Reference",
+                    items: [
+                        {text: "Questions", link: "/authors/reference/questions"},
+                        {text: "Tasks: diagram, written, web", link: "/authors/reference/tasks"},
+                        {text: "Content blocks and charts", link: "/authors/reference/content"},
+                    ],
+                },
+            ],
+            "/bot/": [
+                {
+                    text: "Discord bot",
+                    items: [
+                        {text: "Overview", link: "/bot/"},
+                        {text: "Quizzes in Discord", link: "/bot/quizzes"},
+                        {text: "Exams, schedules, deadlines", link: "/bot/semester"},
+                        {text: "For moderators", link: "/bot/moderators"},
                     ],
                 },
             ],

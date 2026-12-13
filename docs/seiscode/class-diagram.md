@@ -11,6 +11,8 @@ It shows:
 
 Classes are laid out in layers, parents above children. Click a class to find it in your code.
 
+![A class diagram: an interface, an abstract class, two subclasses and associations](/img/class-diagram.png)
+
 ## Download for draw.io
 
 **Download .drawio** saves the diagram as a draw.io file. Open it in [draw.io](https://app.diagrams.net) to move things around, edit them, or export a picture. This is handy for OOP and NP tasks that ask for a class diagram of your solution.
