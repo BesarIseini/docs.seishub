@@ -58,6 +58,8 @@ A quiz can contain code problems from the Code page. Your points are the **share
 
 **Visualize** and **Class diagram** draw what your program does and how it's built. See the [SeisCode helpers](../seiscode/).
 
+To try something that isn't a problem, such as a snippet from the lecture or your own data structure, use the [Playground](./playground).
+
 ## Limits on running
 
 Only a few programs run at the same time. If many people are running code, you're asked to try again in a moment, and many runs in a short time make you wait a minute. Your previous program must finish before you start the next.

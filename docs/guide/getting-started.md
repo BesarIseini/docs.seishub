@@ -37,4 +37,5 @@ See [Account and login](./account).
 
 - [Taking a quiz](./quizzes): modes, options and the results page.
 - [Code problems](./code-problems): Run, Check and the tests.
+- [Playground](./playground): run and visualize any program of your own.
 - [SeisCode helpers](../seiscode/): see what your program does.

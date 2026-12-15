@@ -32,6 +32,7 @@ export default defineConfig({
                         {text: "Mock exams and review", link: "/guide/practice"},
                         {text: "Statistics", link: "/guide/statistics"},
                         {text: "Code problems", link: "/guide/code-problems"},
+                        {text: "Playground", link: "/guide/playground"},
                         {text: "R console", link: "/guide/r"},
                         {text: "Settings", link: "/guide/settings"},
                     ],
@@ -43,6 +44,8 @@ export default defineConfig({
                     items: [
                         {text: "Overview", link: "/seiscode/"},
                         {text: "SeisViz", link: "/seiscode/seisviz"},
+                        {text: "Simulate", link: "/seiscode/simulate"},
+                        {text: "Stepping and playback", link: "/seiscode/playback"},
                         {text: "Steps (Python)", link: "/seiscode/steps"},
                         {text: "SeisTrace", link: "/seiscode/seistrace"},
                         {text: "SeisTime", link: "/seiscode/seistime"},
@@ -58,6 +61,8 @@ export default defineConfig({
                     items: [
                         {text: "Overview", link: "/tutorials/"},
                         {text: "Follow a search down a BST", link: "/tutorials/bst-insert"},
+                        {text: "Fix an AVL tree that never rotates", link: "/tutorials/avl-rotation"},
+                        {text: "BFS, Dijkstra and Prim on your graph", link: "/tutorials/dijkstra"},
                         {text: "Why is my solution too slow?", link: "/tutorials/too-slow"},
                         {text: "Recursion and memoization", link: "/tutorials/memoization"},
                         {text: "Find a deadlock", link: "/tutorials/deadlock"},

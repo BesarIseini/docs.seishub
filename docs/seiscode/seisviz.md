@@ -36,9 +36,10 @@ SeisViz::show(root, SeisViz::node(curr, prev));
 - The first argument is the **caption** when it is a text written in the call: `"after insert"`, or a text that starts with one, like `"after pass " + i` in Java or `f"round {k}"` in Python. In C++ only a plain string literal is a caption. A text in a variable is drawn as a value.
 - `SeisViz.at(...)` marks positions in the array or list just before it, labelled with the variable names (`lo`, `hi`). `SeisViz.cell(i, j)` marks one cell of a 2D array.
 - `SeisViz.node(...)` rings the nodes you pass and names them; see [Pointing at nodes](#pointing-at-nodes).
+- `range`, `watch`, `visit`, `emit` and `showIf` are explained in [Ranges, watches, visited and output](#ranges-watches-visited-and-output), and the `check…` calls in [Checks](#checks).
 - Only what you pass is drawn. To see local variables, pass them too.
 
-Compared with the previous snapshot, **new objects and changed fields, cells and values are highlighted**. Click the drawing and use the **arrow keys** to step through the snapshots; zoom with the buttons.
+Compared with the previous snapshot, **new objects and changed fields, cells and values are highlighted**. Click the drawing and use the **arrow keys** to step through the snapshots, and zoom with the buttons. Your code is shown next to the drawing with the snapshot's line marked; see [Stepping and playback](./playback).
 
 ## Pointing at nodes
 
@@ -62,6 +63,99 @@ while (curr != null) {
 
 The ring is orange so it doesn't mix with the blue of **what changed** since the previous snapshot. Works the same in Java, Python and C++ (pointers in C++: `SeisViz::node(curr)`).
 
+## Ranges, watches, visited and output
+
+These help with algorithms on arrays, trees and graphs:
+
+::: code-group
+
+```java [Java]
+SeisViz.show(arr, SeisViz.range(lo, hi));  // arr[lo..hi] shaded and labelled
+SeisViz.show(tree, SeisViz.watch("balance", bf));  // a value in a chip above the drawing
+SeisViz.visit(node);  // drawn green as visited from now on
+SeisViz.emit(node.info);  // one more item on the Output strip
+SeisViz.showIf(i == n - 1, arr);  // a snapshot only when the condition holds
+```
+
+```python [Python]
+SeisViz.show(arr, SeisViz.range(lo, hi))
+SeisViz.show(tree, SeisViz.watch("balance", bf))
+SeisViz.visit(node)
+SeisViz.emit(node.val)
+SeisViz.show_if(i == n - 1, arr)  # showIf works too
+```
+
+```cpp [C++]
+SeisViz::show(arr, SeisViz::range(lo, hi));
+SeisViz::show(tree, SeisViz::watch("balance", bf));
+SeisViz::visit(node);
+SeisViz::emit(node->val);
+SeisViz::showIf(i == n - 1, arr);
+```
+
+:::
+
+- `range(lo, hi)` shades the cells from `lo` to `hi` of the array or list just before it, with both ends included. It's labelled with the names you wrote, like `lo..hi [5..9]`. An empty range (`hi < lo`, like when a binary search ends without finding anything) is only named, with ∅ after it. You can use it together with `at(mid)`.
+- `watch(label, value)` shows a value that isn't part of the data, like `a[mid]`, a balance factor or a running sum, in a chip above the picture. It's highlighted when it changes.
+- `visit(x)` marks an object or a value as **visited**. It stays green in every later snapshot, which is what you want for BFS, DFS and traversals. A plain value colours the graph vertex or tree node that shows it. `visit` doesn't take a snapshot by itself.
+- `emit(x)` adds `x` to the **Output** strip under the drawing. Use it for the order of a traversal (`8 3 10 …`) without mixing it into what your program prints. The newest item is highlighted.
+- `showIf(condition, ...)` is `show(...)` that only takes a snapshot when the condition is true. Use it to keep only the interesting steps of a long loop, or only the passes that swapped something.
+
+![Binary search: lo..hi shaded, mid marked, a[mid] watched](/img/seisviz-range.png)
+
+![Level order: visited nodes in green, the queue's cells linked to the tree, the Output strip](/img/seisviz-visit.png)
+
+## What changed
+
+Compared with the previous snapshot, new objects and changed fields, cells and values are highlighted in blue. Two more things help you follow pointer code:
+
+- **Show previous links** (on by default): a link that changed is also drawn **dashed where it pointed before**, for one snapshot. After `head.next = head.next.next` you see the old arrow to the removed node next to the new one.
+- **Hover a cell** that holds an object or a value, and the same object or value lights up wherever else it is drawn. Hover a queue cell during BFS to see its node in the tree, or a stack entry to see its vertex in the graph.
+
+## Checks
+
+A check tells you whether your structure is still correct, and marks what's wrong in red, right on the node or cell:
+
+::: code-group
+
+```java [Java]
+SeisViz.show(root, SeisViz.checkBST(root));
+SeisViz.show(root, SeisViz.checkAVL(root));
+SeisViz.show(heap, SeisViz.checkHeap(heap));  // max-heap; checkMinHeap for a min-heap
+SeisViz.show(list, SeisViz.checkList(list));
+```
+
+```python [Python]
+SeisViz.show(root, SeisViz.check_bst(root))  # checkBST works too
+SeisViz.show(root, SeisViz.check_avl(root))
+SeisViz.show(heap, SeisViz.check_heap(heap))  # check_min_heap for a min-heap
+SeisViz.show(lst, SeisViz.check_list(lst))
+```
+
+```cpp [C++]
+SeisViz::show(root, SeisViz::checkBST(root));
+SeisViz::show(root, SeisViz::checkAVL(root));
+SeisViz::show(heap, SeisViz::checkHeap(heap));
+SeisViz::show(head, SeisViz::checkList(head));
+```
+
+:::
+
+| Check | What it looks for |
+|---|---|
+| `checkBST` | a value on the wrong side of an ancestor (smaller ones left, larger ones right), and a node reached twice (not a tree) |
+| `checkAVL` | everything `checkBST` looks for, plus a node out of balance (heights differ by more than 1) and a stored `height` field that doesn't match the real height |
+| `checkHeap` / `checkMinHeap` | a child larger (or, for `checkMinHeap`, smaller) than its parent, by index in the array. The heap is also drawn as a tree. |
+| `checkList` | a list that loops back on itself; in a doubly linked list, a `prev`/`pred` that doesn't point back and a first node whose `prev` isn't null; `size` and `last` fields that don't match the list |
+
+Over the drawing you get **✓ correct** or a list of the problems, like `20 is out of balance: left height 0, right height 2 (balance -2)`. If what you passed doesn't have the right shape, the check says it has nothing to check. A check never changes your data: it looks at the snapshot.
+
+![checkAVL on a tree that was never rotated: two nodes out of balance](/img/seisviz-check.png)
+
+## Running the course's algorithms
+
+`SeisViz.simulate(arr, "merge-sort")` runs the **course's own algorithm** step by step on a copy of your data, with its Java code next to the picture. See [Simulate](./simulate).
+
 ## What gets drawn
 
 Everything is drawn generically:
@@ -78,7 +172,10 @@ Common **data structures are recognised by their shape**, so the course's classe
 | Binary tree (BST, AVL…) | a node with two fields of its own type (`left`, `right`) | a tree, values in circles; other fields (e.g. AVL `height`) as small badges |
 | General tree (`SLLTree`) | `firstChild` + `sibling` | a tree with all children |
 | Linked list (`SLL`, `DLL`) | one field of its own type (`succ`/`next`), or two (`pred` + `succ`) | a chain, with the prev arrows under it |
-| Array stack/queue | an array next to int fields (`depth`, `front`/`rear`/`length`, `size`) | the unused cells greyed, top/front/rear marked |
+| Array stack/queue | an array next to int fields (`depth`, `front`/`rear`/`length`, `size`) | the unused cells greyed, top/front/rear marked; a circular queue also as a **ring** |
+| Hash table (`CBHT`) | an array of buckets that hold chains of entries | the buckets and their chains, with n, m, the load factor and the longest chain under them |
+| Hash table (`OBHT`) | an array of entries (key and value), with `null`s and maybe a `former` entry | one row per bucket; empty and former buckets greyed; n, m and the load factor |
+| Union-find | a `parent` array where a root points to itself (or holds a negative size) | the array, with its **forest** under it, arrows going up to the roots |
 | Heap | a class whose name contains `Heap` | its array, also drawn as a tree |
 | Graph | adjacency lists (a map from vertices to sets/lists, or to maps vertex → weight), an adjacency matrix, a list of edge objects | the data as it is, with a picture of the graph under it |
 
