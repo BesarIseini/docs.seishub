@@ -62,7 +62,9 @@ Calls with **the same arguments as an earlier call are dashed**. The summary cou
 
 ## Folding
 
-A deep recursion makes a wide tree. **Click a call** to fold everything it called. The call stays, with a `+n` badge for the number of calls hidden under it, and if the current step is inside it, the folded call is highlighted instead. Click it again to unfold, or use **Unfold all**.
+**Click a call** to see it in full in the inspector: each argument, what it returned (only once it has returned), how many equal calls there are, and how many calls it made, all the way down.
+
+A deep recursion makes a wide tree. **Fold its calls**, in the inspector, hides everything the call made. The call stays, with a `+n` badge for the number of calls hidden under it, and if the current step is inside it, the folded call is highlighted instead. Click the `+n` badge to unfold it, or use **Unfold all**.
 
 Like the other tabs, Calls has the [playback controls](./playback): `Shift+→` for the next step where something changed, your code with the call's line marked, and SVG/PNG export of the tree.
 

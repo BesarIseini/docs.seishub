@@ -112,6 +112,17 @@ Compared with the previous snapshot, new objects and changed fields, cells and v
 - **Show previous links** (on by default): a link that changed is also drawn **dashed where it pointed before**, for one snapshot. After `head.next = head.next.next` you see the old arrow to the removed node next to the new one.
 - **Hover a cell** that holds an object or a value, and the same object or value lights up wherever else it is drawn. Hover a queue cell during BFS to see its node in the tree, or a stack entry to see its vertex in the graph.
 
+## Structures inside structures
+
+When a node of a tree or a list holds **another tree or list** (a subject with a tree of its students, a department with a list of its staff), the inner one is folded into a **chip** on its owner, like `students: tree of 4 ▸`. That keeps a big structure readable.
+
+- **Click the chip** to draw the inner structure. It's placed level with its owner, with its arrow coming out of the chip. Click the chip again to fold it.
+- What you open stays open as you step, and the chip shows the size at each step.
+- An inner field that is `null` is shown as a badge, like `students=null`.
+- To see every field of a node, inner ones included, click the node to open it in the [inspector](./playback#looking-inside-an-object).
+
+![A tree of subjects: APS and VBS each hold a tree of students, folded into chips](/img/seisviz-chips.png)
+
 ## Checks
 
 A check tells you whether your structure is still correct, and marks what's wrong in red, right on the node or cell:

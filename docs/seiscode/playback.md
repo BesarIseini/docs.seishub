@@ -24,6 +24,18 @@ The Simulate tab always shows the course's code instead, with the line running i
 
 ![Binary search: the step's line marked in the code, ×3 next to the show in the loop](/img/seisviz-range.png)
 
+## Looking inside an object
+
+**Click any object** in a drawing (a node, a list node, an object's box, an array) to open it in the **inspector** over the top right of the drawing. It works in Snapshots and Simulate.
+
+- It lists the object's **fields** (the cells of an array or list, the entries of a map) with their values, including the ones the drawing leaves out or shortens.
+- A field that holds an object is a **link**: click it to go inside. The breadcrumb at the top (`Subject "APS" › students › left`) takes you back.
+- It **follows the object** as you step. Fields that changed since the previous step are highlighted. If the object doesn't exist yet (or anymore) at that step, it says so.
+- The object is ringed in the drawing.
+- `Esc` or **×** closes it. While presenting, the first `Esc` closes the inspector and the second ends presenting.
+
+![The inspector on a student node, ringed in the drawing](/img/inspector.png)
+
 ## Saving a picture
 
 **SVG** and **PNG** save the current drawing as a file, named like `seishub-snapshots-3.png`:
@@ -42,4 +54,4 @@ The light or dark theme you're using is kept in the file.
 
 ## Recursion trees
 
-In the Calls tab of [SeisTrace](./seistrace), clicking a call folds what it called. See [Folding](./seistrace#folding).
+In the Calls tab of [SeisTrace](./seistrace), clicking a call opens it in the inspector, where you can fold what it called. See [Folding](./seistrace#folding).
