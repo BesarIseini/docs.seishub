@@ -15,6 +15,19 @@ Running code needs a [login](./account).
 
 A problem is **Solved** when all tests pass. The Code page shows what you solved and what you started.
 
+## The editor
+
+Every code editor on SeisHub (problems, quiz questions, the [Playground](./playground), the [R console](./r)) has **line numbers**, with your current line's number in bold. Line numbers in compile errors and Visualize's **line N** buttons point at these. Long lines scroll sideways instead of wrapping, so each number stays on its line. Drag the bottom right corner to make the editor taller.
+
+| Key | What it does |
+|---|---|
+| `Enter` | a new line with the same indent, one level more after `{`, `(`, `[` or a Python `:`. Between `{` and `}` the `}` goes on a line of its own. |
+| `Tab` | 4 spaces; with several lines selected, indents them all |
+| `Shift+Tab` | outdents the current or selected lines |
+| `Backspace` | in the spaces at the start of a line: back one indent level |
+| `Ctrl+Z` | undoes any of these, like typing |
+| `Esc`, then `Tab` | leaves the editor (for the keyboard) |
+
 ## Languages
 
 | Language | Version | Time |
