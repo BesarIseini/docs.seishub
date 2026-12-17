@@ -21,6 +21,10 @@ Classes are laid out in layers, parents above children. Click a class to find it
 
 The code is compiled first, so it has to compile. Classes, interfaces, enums and records in your file are drawn, nested ones included. Types are shown the way you wrote them, e.g. `List<Student>`.
 
+Interfaces, enums and records get their stereotype, and the interfaces a class implements from outside your code (like `Comparable<Figure>`) are listed under its name:
+
+![A Java class diagram: an interface, an enum, a record, an abstract class with two subclasses, and a Canvas holding many figures](/img/class-diagram-enum.png)
+
 ## Python
 
 The code is read without running it:
@@ -29,3 +33,5 @@ The code is read without running it:
 - names starting with `_` are protected and with `__` private;
 - `@staticmethod` and `@classmethod` methods are static;
 - classes based on `Enum` are enums and on `Protocol` interfaces; classes based on `ABC` or with `@abstractmethod` methods are abstract.
+
+![A Python class diagram: an abstract Person based on ABC, Student and Teacher, an Enum, and a Course holding many students](/img/class-diagram-python.png)

@@ -52,6 +52,14 @@ The **Calls** tab steps through the calls one event at a time, each call startin
 
 ![The Calls tab for fib(5): the running calls tinted, repeated calls dashed](/img/seistrace.png)
 
+Stepping through `fib(4)`: each step is one call starting or returning, and the tree grows as the calls are made.
+
+<details><summary>Watch it run</summary>
+
+<video src="/video/seistrace-calls.mp4" controls muted loop playsinline style="width: 100%"></video>
+
+</details>
+
 ## Repeated calls
 
 Calls with **the same arguments as an earlier call are dashed**. The summary counts them: that's the same work done again, which memoization would save. In `fib(5)` above, `fib(2)` alone is called three times.
@@ -65,6 +73,8 @@ Calls with **the same arguments as an earlier call are dashed**. The summary cou
 **Click a call** to see it in full in the inspector: each argument, what it returned (only once it has returned), how many equal calls there are, and how many calls it made, all the way down.
 
 A deep recursion makes a wide tree. **Fold its calls**, in the inspector, hides everything the call made. The call stays, with a `+n` badge for the number of calls hidden under it, and if the current step is inside it, the folded call is highlighted instead. Click the `+n` badge to unfold it, or use **Unfold all**.
+
+![fib(6) with its second fib(4) folded: one box with a +8 badge for the 8 calls hidden under it](/img/seistrace-fold.png)
 
 Like the other tabs, Calls has the [playback controls](./playback): `Shift+→` for the next step where something changed, your code with the call's line marked, and SVG/PNG export of the tree.
 

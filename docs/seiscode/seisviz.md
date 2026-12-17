@@ -112,6 +112,23 @@ Compared with the previous snapshot, new objects and changed fields, cells and v
 - **Show previous links** (on by default): a link that changed is also drawn **dashed where it pointed before**, for one snapshot. After `head.next = head.next.next` you see the old arrow to the removed node next to the new one.
 - **Hover a cell** that holds an object or a value, and the same object or value lights up wherever else it is drawn. Hover a queue cell during BFS to see its node in the tree, or a stack entry to see its vertex in the graph.
 
+A node that nothing you passed reaches any more isn't in the snapshot, so keep a variable on it to see where the old link went:
+
+```java
+SeisViz.show("before", head);
+SLLNode<Integer> removed = head.succ;
+head.succ = head.succ.succ;
+SeisViz.show("2 removed", head, removed);
+```
+
+![head.succ = head.succ.succ: 1 now points to 3, and its old link to 2 is dashed](/img/seisviz-changed.png)
+
+<details><summary>Watch it run</summary>
+
+<video src="/video/seisviz-changed.mp4" controls muted loop playsinline style="width: 100%"></video>
+
+</details>
+
 ## Structures inside structures
 
 When a node of a tree or a list holds **another tree or list** (a subject with a tree of its students, a department with a list of its staff), the inner one is folded into a **chip** on its owner, like `students: tree of 4 ▸`. That keeps a big structure readable.

@@ -58,6 +58,51 @@ After your program has run normally, Visualize calls the function with **n = 1, 
 
 Put `SeisTime.tick()` in the innermost loop to count comparisons or swaps.
 
+## Example: two searches, counted in steps
+
+Two `@SeisTime` functions in one program get a chart each. Here `tick()` counts one step per element looked at:
+
+```java
+static int linearSearch(int[] a, int x) {
+    for (int i = 0; i < a.length; i++) {
+        SeisTime.tick();
+        if (a[i] == x) return i;
+    }
+    return -1;
+}
+
+static int binarySearch(int[] a, int x) {
+    int lo = 0, hi = a.length - 1;
+    while (lo <= hi) {
+        SeisTime.tick();
+        int mid = (lo + hi) / 2;
+        if (a[mid] == x) return mid;
+        if (a[mid] < x) lo = mid + 1; else hi = mid - 1;
+    }
+    return -1;
+}
+
+@SeisTime
+static void linear(int n) {
+    int[] a = SeisTime.randomArray(n);
+    Arrays.sort(a);
+    SeisTime.start();
+    linearSearch(a, -1);   // not there: the worst case
+}
+
+@SeisTime
+static void binary(int n) {
+    int[] a = SeisTime.randomArray(n);
+    Arrays.sort(a);
+    SeisTime.start();
+    binarySearch(a, -1);
+}
+```
+
+The steps double with n for `linear` (×2.00 in the table: O(n)) and grow by one for `binary` (O(log n)). The times next to them jump around at small sizes; the steps don't.
+
+![Timing in steps: binary(n) grows like O(log n), linear(n) like O(n)](/img/seistime-steps.png)
+
 ## How it measures
 
 - Each size is run again and again for about 20 ms, and the average is shown. Your output is hidden while measuring.

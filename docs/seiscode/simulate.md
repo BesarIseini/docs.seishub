@@ -58,6 +58,16 @@ The extra values after the name are what the algorithm needs, in order. Names ar
 
 Binary search on an array that isn't sorted still runs, but its first step warns you that it can miss the value.
 
+`simulate(a, "merge-sort")` on `{38, 27, 43, 3, 9, 82, 10}`, merging `27 38` with `3 43` (the video plays the last merge):
+
+![merge-sort: the two halves shaded, i, j and k marked, 27 copied into temp](/img/simulate-sort.png)
+
+<details><summary>Watch it run</summary>
+
+<video src="/video/simulate-sort.mp4" controls muted loop playsinline style="width: 100%"></video>
+
+</details>
+
 ### Linked lists (`SLL`, `DLL`)
 
 | Name | Values |
@@ -69,6 +79,16 @@ Binary search on an array that isn't sorted still runs, but its first step warns
 | `bubble-sort` | (doubly linked list) |
 
 A list is the course's `SLL`/`DLL` (a `first` field, nodes with `succ`, and `pred` for a doubly linked list) or your own class of the same shape.
+
+`simulate(list, "delete", 3)` on `1 → 2 → 3 → 4`: `tmp` stops on 2, and its link skips 3 (the old link is dashed):
+
+![delete(3) on an SLL: tmp ringed on 2, the old link to 3 dashed](/img/simulate-list.png)
+
+<details><summary>Watch it run</summary>
+
+<video src="/video/simulate-list.mp4" controls muted loop playsinline style="width: 100%"></video>
+
+</details>
 
 ### Stacks and queues
 
@@ -84,6 +104,16 @@ A list is the course's `SLL`/`DLL` (a `first` field, nodes with `succ`, and `pre
 
 Stacks: the course's `ArrayStack` and `LinkedStack`, `java.util.Stack`, a Python list, a C++ `stack`. Queues: `ArrayQueue` (circular, also drawn as a ring), `LinkedQueue`, the course's `PriorityQueue` (a sorted list), Java and Python queues and deques, a C++ `queue`. For a Python list or a Java `ArrayList`, the end of the list is the top.
 
+`simulate(stack, "evaluate-postfix", "5 9 + 2 * 6 5 * +")`: the expression in a chip with the current token marked, and the stack after each push and pop:
+
+![evaluate-postfix: 14.0 * 2.0 = 28.0 pushed on a LinkedStack, the expression's current token marked](/img/simulate-stack.png)
+
+<details><summary>Watch it run</summary>
+
+<video src="/video/simulate-stack.mp4" controls muted loop playsinline style="width: 100%"></video>
+
+</details>
+
 ### Heaps
 
 | Name | Values |
@@ -94,6 +124,16 @@ Stacks: the course's `ArrayStack` and `LinkedStack`, `java.util.Stack`, a Python
 
 The course's `Heap` and a C++ `priority_queue` are **max-heaps**. A Java `PriorityQueue` and a Python list used with `heapq` are **min-heaps**, and the code shown compares the other way round. Asking for `remove-max` on a min-heap tells you which kind it is.
 
+`simulate(heap, "remove-max")` on the max-heap `9 7 8 3 5 6`: the last element goes to the root and sinks, shown in the array and in the tree:
+
+![remove-max: 6 moved to the root, i, left, right and largest marked, the heap also drawn as a tree](/img/simulate-heap.png)
+
+<details><summary>Watch it run</summary>
+
+<video src="/video/simulate-heap.mp4" controls muted loop playsinline style="width: 100%"></video>
+
+</details>
+
 ### Hash tables (`CBHT`, `OBHT`)
 
 | Name | Values |
@@ -102,6 +142,16 @@ The course's `Heap` and a C++ `priority_queue` are **max-heaps**. A Java `Priori
 | `search`, `delete` | the key |
 
 The bucket of a key comes from your program: the helper records the key's `hashCode()` (Python `hash`, C++ `std::hash`) and, if your table has its own `hash(key)` method, what it returns. So a table with its own hash function gets the same buckets as in your program. In an `OBHT`, `delete` leaves a **former** entry, and later probes go past it.
+
+`simulate(table, "delete", "cat")` on a CBHT with 5 buckets: the chain of bucket 2 is walked and `cat` is unlinked:
+
+![delete(cat) in a CBHT: predNode on dan, the chain now skips cat, the old link dashed](/img/simulate-hash.png)
+
+<details><summary>Watch it run</summary>
+
+<video src="/video/simulate-hash.mp4" controls muted loop playsinline style="width: 100%"></video>
+
+</details>
 
 ### Binary trees (BST, AVL)
 
@@ -135,6 +185,16 @@ A tree with a `height` field in its nodes (the course's `AVLNode`) is an **AVL t
 | `kruskal` | (weighted) |
 
 A graph can be the course's `AdjacencyListGraph` or `AdjacencyMatrixGraph`, a Java `Map` or Python `dict` from each vertex to its neighbours (a set, a list, or a map from neighbour to weight), a matrix of weights, or lists of neighbours by index. Neighbours are taken in the order your program has them, so the visiting order is the one your own code would give. Visited vertices turn green, and Dijkstra's distances are shown on the Output strip.
+
+`simulate(graph, "bfs", "A")` on a `Map<String, List<String>>`: the visited set, the queue, and the order so far on the Output strip:
+
+![BFS from A: visited vertices in green, vertex ringed on C, the queue and the Output strip](/img/simulate-graph.png)
+
+<details><summary>Watch it run</summary>
+
+<video src="/video/simulate-graph.mp4" controls muted loop playsinline style="width: 100%"></video>
+
+</details>
 
 ## When it can't run
 
