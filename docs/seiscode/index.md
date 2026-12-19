@@ -10,18 +10,19 @@ The SeisCode helpers show what your program does. You add a few lines to your co
 | [SeisTrace](./seistrace) | Every call of a function, as a tree (recursion) | ✓ | ✓ | ✓ |
 | [SeisTime](./seistime) | How the running time grows with n: O(n), O(n²)… | ✓ | ✓ | |
 | [SeisThreads](./seisthreads) | Threads, semaphores, locks, queues and pools on a timeline | ✓ | ✓ | |
-| [SeisStreams](./seisstreams) | What each step of a stream pipeline does | ✓ | | |
-| [Class diagram](./class-diagram) | A UML class diagram of your code | ✓ | ✓ | |
+| [SeisStreams](./seisstreams) | What each step of a stream pipeline does, groups and Optional included | ✓ | | |
+| [Exceptions](./exceptions) | Every exception: where it was thrown, the methods it left and the catch that caught it | ✓ | ✓ | |
+| [Class diagram](./class-diagram) | A UML class diagram of your code, with the design patterns it looks like | ✓ | ✓ | |
 
 For worked examples, see the [tutorials](../tutorials/). To try the helpers outside a problem, use the [Playground](../guide/playground): its **Examples…** menu has a program for each one.
 
 ## How it works
 
 1. Write your solution as usual.
-2. Add helper calls where you want to see something, e.g. `SeisViz.show(list);`. Threads and streams need nothing added.
-3. Press **Visualize**. Your program runs once with the input in the box, and the results open in tabs: Snapshots, Simulate, Steps, Calls, Timing, Threads and Streams. You only see the tabs your program used. How to step through them, see your code beside the drawing and save pictures is in [Stepping and playback](./playback).
+2. Add helper calls where you want to see something, e.g. `SeisViz.show(list);`. Threads, streams and exceptions need nothing added.
+3. Press **Visualize**. Your program runs once with the input in the box, and the results open in tabs: Snapshots, Simulate, Steps, Calls, Timing, Threads, Streams and Exceptions. You only see the tabs your program used. How to step through them, see your code beside the drawing and save pictures is in [Stepping and playback](./playback).
 
-Your printed output is shown next to each step. What was printed after the current step is greyed out.
+Your printed output is shown next to each step. What was printed after the current step is greyed out. Under it, the [Input panel](../guide/code-problems#what-your-program-read) shows which part of the input your program read.
 
 Nothing needs importing: the helpers exist only on SeisHub. **Run** and **Check** ignore them, so they never change your points.
 

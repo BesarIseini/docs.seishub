@@ -78,10 +78,50 @@ A deep recursion makes a wide tree. **Fold its calls**, in the inspector, hides 
 
 Like the other tabs, Calls has the [playback controls](./playback): `Shift+→` for the next step where something changed, your code with the call's line marked, and SVG/PNG export of the tree.
 
+## Methods of an object
+
+On a method that isn't static, each call also shows **the object it was called on**, written the way its `toString` writes it: `Besar 95.compareTo(John 80)`. Click the call to see it as `this` in the inspector, field by field.
+
+That makes `compareTo` easy to follow. Put `@SeisTrace` on it and see every comparison a `TreeSet`, `TreeMap`, `Collections.sort` or `PriorityQueue` makes, with its result:
+
+```java
+static class Student implements Comparable<Student> {
+    String name;
+    int points;
+    Student(String name, int points) { this.name = name; this.points = points; }
+
+    @SeisTrace
+    public int compareTo(Student other) {
+        return Integer.compare(other.points, points);  // more points first
+    }
+
+    public String toString() { return name + " " + points; }
+}
+```
+
+![Three compareTo calls made by a TreeSet, each with the object it was called on](/img/seistrace-this.png)
+
+Adding John, Besar and Jane to a `TreeSet` makes three calls. The first, `John 80.compareTo(John 80)`, is Java checking that the first element can be compared at all. Then Besar and Jane are each compared with John, the root of the tree. A negative result puts the new element before John, a positive one after.
+
+The line shown for a call is the line of **your code** that led to it (here, the `add`), not a line inside Java.
+
+## Comparators
+
+A comparator you write as a lambda or with `Comparator.comparing(...)` has no method to put `@SeisTrace` on. Wrap it in `SeisTrace.comparator(...)` instead:
+
+```java
+names.sort(SeisTrace.comparator(Comparator.comparing(String::length)));
+TreeMap<String, Integer> byLength = new TreeMap<>(SeisTrace.comparator((a, b) -> a.length() - b.length()));
+```
+
+Each comparison is then a call `compare(a, b)` in the tree, with its result. The wrapper changes nothing else: the comparator is the same, and outside Visualize (and in **Copy without Seis lines**) `SeisTrace.comparator(c)` is just `c`. Python has `SeisTrace.comparator(cmp)` for `functools.cmp_to_key` and `SeisTrace.key(f)` for a `key=` function.
+
+In snapshots, a lambda held in a field or variable is written as `λ Comparator` (Java) or `λ (line 12)` (Python) instead of `Main$$Lambda$14/0x…` or `<function <lambda> at 0x…>`.
+
 ## Details
 
 - Java: any method with a body, static or not. Constructors and abstract methods can't be traced; you get a note if `@SeisTrace` is on one.
-- Python: `@SeisTrace` or `@seis_trace`, on functions and methods. `self` isn't shown as an argument.
+- Python: `@SeisTrace` or `@seis_trace`, on functions and methods. `self` isn't shown as an argument, but as the object the method was called on.
 - You can trace several functions at once; their calls go in the same tree.
 - C++: write `SEIS_TRACE(...)` as the **first line** of the function's body, with the arguments you want shown. Each `return` in that function is recorded (returns inside a lambda are left alone), and so is a function that ends without returning (`void`) or leaves with an exception. Arguments are written like in [SeisViz](./seisviz): vectors and arrays as lists, strings quoted, a pointer to a struct with [`SEIS_FIELDS`](./seisviz#c) as `&` and its first field. In C++ the line shown for a call is the `SEIS_TRACE` line, not the line it was called from.
 - Only the first 2000 calls are recorded.

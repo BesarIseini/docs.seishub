@@ -180,6 +180,36 @@ Over the drawing you get **✓ correct** or a list of the problems, like `20 is 
 
 ![checkAVL on a tree that was never rotated: two nodes out of balance](/img/seisviz-check.png)
 
+## Sets and maps: equals and hashCode
+
+A `HashSet` or `HashMap` of your own objects only works if `equals` and `hashCode` agree. When they don't, a set quietly keeps "duplicates", and `contains` finds nothing. SeisHub looks for that in two places, with nothing added to your code.
+
+**In the code**, when you Run, Check or Visualize, you get a note when a class:
+
+- overrides `equals` but not `hashCode` (two equal objects get different hash codes);
+- has `equals(Point p)` instead of `equals(Object o)`, so sets and maps never call it;
+- overrides `hashCode` but not `equals`;
+- in Python, defines `__eq__` without `__hash__` (the objects can't go in a set at all) or `__hash__` without `__eq__`.
+
+Records and enums (Python dataclasses) get these methods for free and are skipped.
+
+**In the drawing**, every `HashSet`, `HashMap`, `Hashtable` and `ConcurrentHashMap` you show (Python sets, frozensets and dict keys) is checked for two elements that are equal but both kept. They're marked red, and the check says why:
+
+- *equal, but their hash codes differ*: `hashCode` doesn't use the same fields as `equals`, or isn't there;
+- *equal and the same hash code*: one of them was **changed after it was put in**. It now sits in the wrong bucket, and `contains` and `remove` won't find it.
+
+```java
+Set<Point> visited = new HashSet<>();
+visited.add(new Point(1, 2));
+visited.add(new Point(3, 4));
+visited.add(new Point(1, 2));   // equals says it's already there, but there's no hashCode
+SeisViz.show(visited);
+```
+
+![A HashSet with (1, 2) twice, both marked red: equal, but their hash codes differ](/img/seisviz-dups.png)
+
+The check calls your `equals` and `hashCode` on at most 200 elements. Whatever they print is left out of your output, and they're never shown as extra calls. A tutorial: [Why does my HashSet keep duplicates?](../tutorials/hashset-duplicates)
+
 ## Running the course's algorithms
 
 `SeisViz.simulate(arr, "merge-sort")` runs the **course's own algorithm** step by step on a copy of your data, with its Java code next to the picture. See [Simulate](./simulate).
@@ -207,7 +237,9 @@ Common **data structures are recognised by their shape**, so the course's classe
 | Heap | a class whose name contains `Heap` | its array, also drawn as a tree |
 | Graph | adjacency lists (a map from vertices to sets/lists, or to maps vertex → weight), an adjacency matrix, a list of edge objects | the data as it is, with a picture of the graph under it |
 
-Small value objects with a `toString` (a `MapEntry`, a `Student`) are written in place instead of as boxes. In Java, `java.util.Stack` marks its top, deques their first and last element, and a `PriorityQueue` is also drawn as its heap.
+Small value objects with a `toString` (a `MapEntry`, a `Student`) are written in place instead of as boxes. A sorted collection (`TreeSet`, `TreeMap`, `PriorityQueue`) says how it is ordered in its header: `TreeSet (3) · compareTo` when its elements compare themselves, `· natural order` for numbers and strings, or its comparator (`· Comparator (reverse order)`, or the variable it came from).
+
+![A TreeSet ordered by compareTo and one in reverse order](/img/seisviz-order.png) In Java, `java.util.Stack` marks its top, deques their first and last element, and a `PriorityQueue` is also drawn as its heap.
 
 ## Python
 

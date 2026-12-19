@@ -80,4 +80,40 @@ The inner `g.stream()` ran three times, once per group. Pick a run to see it, wi
 
 ![The inner stream's first run, made for [3, 1]: 1 is dropped by filter](/img/seisstreams-inner.png)
 
+## Grouping: groupingBy, partitioningBy, toMap
+
+When a stream ends in `collect` with a collector that makes a map (`Collectors.groupingBy`, `partitioningBy`, `toMap`, and these with a second collector such as `counting()`, `mapping(...)`, `joining()` or `toSet()`), the result column becomes **one box per group**. Stepping through, each element goes into its box, with a line from where it came from, and the caption says which group: `John goes into the group "Skopje"`.
+
+```java
+Map<String, List<String>> byCity = students.stream()
+        .collect(Collectors.groupingBy(Student::city, Collectors.mapping(Student::name, Collectors.toList())));
+Map<Boolean, Long> passed = students.stream()
+        .collect(Collectors.partitioningBy(s -> s.points() >= 60, Collectors.counting()));
+```
+
+At the end, each box shows what its group became: `= ["John", "Jane"]`, `= 4` for a count, the value for `toMap`. When that is just the list of elements already in the box, it isn't repeated.
+
+![groupingBy by city: three boxes, Skopje, Tetovo and Ohrid, each with the students that went in and their names](/img/seisstreams-groups.png)
+
+- Nested collectors work too: `groupingBy(a, groupingBy(b))` shows the outer groups.
+- An element that adds nothing to its group (`toSet()` getting a value it already has, a `filtering(...)` that says no) isn't drawn going in.
+- A **parallel** stream isn't followed into its groups; the result is shown as usual.
+- `toMap` with a key twice still fails with Java's own `Duplicate key` error.
+
+## Optional
+
+`findFirst`, `findAny`, `max`, `min`, `reduce(op)` and `average` give an **Optional**. When the code goes on with it, `.map(...)`, `.filter(...)`, `.orElse(...)`, `.orElseGet(...)`, `.get()`, `.isPresent()` and the like each get a column after the result, with what they gave:
+
+```java
+String best = students.stream()
+        .filter(s -> s.city().equals("Ohrid"))
+        .max(Comparator.comparingInt(Student::points))
+        .map(Student::name)
+        .orElse("nobody");
+```
+
+![filter keeps one student, max gives Optional[Student…], map gives Optional[Fis], then orElse](/img/seisstreams-optional.png)
+
+An **empty** Optional is a dashed `empty` chip, and the caption explains it: `findFirst: nothing reached it, so the result is an empty Optional`. The next step shows `orElse` giving its default instead. `ifPresent(...)` at the end returns nothing, so it has no column, but it still runs.
+
 Only the first 3000 elements are recorded.

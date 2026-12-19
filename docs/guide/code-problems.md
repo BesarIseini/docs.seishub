@@ -13,6 +13,26 @@ Running code needs a [login](./account).
 
 ![Check results: the visible test passed, three hidden tests got a wrong answer](/img/check-failed.png)
 
+## What your program read
+
+After **Run** (and **Visualize**), an **Input** panel under the output shows which part of the input your program read, and when. It's your output with the input put where the program read it, as if it had been typed in (green), and the input it never read crossed out. Java and Python.
+
+![The Input panel: 3, 10 20 and 30 were read, sum 60 was printed, and 40 50 was never read](/img/input-panel.png)
+
+The line above it sums it up, and the panel opens by itself when something looks wrong:
+
+| It says | What happened |
+|---|---|
+| all input read (4 line(s)) | everything was read (the panel stays folded) |
+| read 3 of 4 line(s): from line 4 on, nothing was read | the program stopped reading early: often a loop that runs one time too few, or a wrong `n` |
+| read 2 of 4 line(s) and stopped in the middle of line 3 | it read part of a line: `nextInt()` took one number of several, or the line has more than you expected |
+| all input read (…), then the program asked for more: there was no more input | it crashed trying to read past the end (`NoSuchElementException`, `EOFError`): it expected more than the input has |
+| the program didn't read any of the input | nothing was read at all |
+
+A `Scanner` also takes the space or newline right after each value it reads, so that's green too. `Scanner`, `BufferedReader` (with `ready()` loops), `input()`, `sys.stdin`, `open(0)` and `sys.stdin.buffer` are all followed, and the program reads exactly as it would without the panel.
+
+The panel isn't shown for inputs over 64 KB, for **Check** (every test has its own input), or for C, C++ and R. A tutorial: [My output looks right but the test fails](../tutorials/reading-input).
+
 A problem is **Solved** when all tests pass. The Code page shows what you solved and what you started.
 
 ## The editor

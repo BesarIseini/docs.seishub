@@ -92,7 +92,7 @@ Exam statements don't fix ids, so elements are found the way a person reads the 
 
 | Step | Does |
 |---|---|
-| `{"fill": "Name", "value": "Ana"}` | Types into a field. |
+| `{"fill": "Name", "value": "John"}` | Types into a field. |
 | `{"select": "City", "value": ["Skopje", "Скопје"]}` | Picks a dropdown option by its text or value. |
 | `{"check": "Student"}` | Clicks a radio button or checkbox by its label. |
 | `{"click": "Add"}` | Clicks a button, a link or anything clickable. |
@@ -107,13 +107,13 @@ Exam statements don't fix ids, so elements are found the way a person reads the 
 | `{"message": true, "text": "added"}` | The last click showed a message (alert, confirm or new text), containing the text. |
 | `{"added": 1}` | The last click added this many entries. |
 | `{"entries": 3}` | This many entries are on the page. |
-| `{"entry": -1, "contains": ["Ana"], "notContains": [], "color": "green", "border": true, "removed": false, "under": "Students"}` | One entry has this text, background colour (`red`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `gray`, `white`, `black`, `none`), border, is removed, or sits under this heading. |
+| `{"entry": -1, "contains": ["John"], "notContains": [], "color": "green", "border": true, "removed": false, "under": "Students"}` | One entry has this text, background colour (`red`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `gray`, `white`, `black`, `none`), border, is removed, or sits under this heading. |
 | `{"button": "Add", "present": true, "disabled": false}` | A button is shown and enabled. |
 | `{"field": "Name", "value": ""}` | A field's value ("" = empty). |
 | `{"counter": "Available:", "equals": 2}` | The number shown after a text. |
 | `{"text": "Total", "present": true}` | Text anywhere on the page. |
 | `{"visible": "Details", "equals": false}` | An element is hidden. |
-| `{"order": ["Ana", "Bojan", "Cvetan"]}` | These texts appear in this order. |
+| `{"order": ["John", "Bojan", "Cvetan"]}` | These texts appear in this order. |
 | `{"animation": true}` | Something was animated since the last click (anime.js, `element.animate()`, CSS); `"running"`: still running. |
 | `{"chart": {"type": "bar", "x": ["A", "B"], "y": [3, 5]}}` | A Plotly chart has a trace of this kind with these values (`labels`/`values` for pie; `ordered: false` for any order; `tolerance` relative). |
 
@@ -122,11 +122,11 @@ Exam statements don't fix ids, so elements are found the way a person reads the 
   "name": {"en": "Adding a student adds a row"},
   "points": 2,
   "steps": [
-    {"fill": "Name", "value": "Ana"},
+    {"fill": "Name", "value": "John"},
     {"fill": "Index", "value": "221001"},
     {"click": "Add"},
     {"expect": {"added": 1}},
-    {"expect": {"entry": -1, "contains": ["Ana", "221001"]}},
+    {"expect": {"entry": -1, "contains": ["John", "221001"]}},
     {"expect": {"field": "Name", "value": ""}}
   ]
 }
