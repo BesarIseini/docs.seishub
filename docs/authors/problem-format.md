@@ -34,11 +34,12 @@ A code problem is a task, tests and a reference solution. The student writes a *
 | `courseId`, `topicId` | The course and topic; the Code page groups problems by topic. |
 | `difficulty` | `easy`, `medium` or `hard`. |
 | `title`, `statement` | Per language. With `"statementFormat": "markdown"`, the statement is Markdown (`###` headings, lists, code, tables; no HTML). Otherwise plain text with simple formatting tags. |
-| `allowed` | The languages a solution may use: `c`, `cpp`, `java`, `python`, `r`. |
+| `allowed` | The languages a solution may use: `c`, `cpp`, `java`, `python`, `r`, `bash`. |
 | `starter` | Optional starting code per language. |
-| `timeLimitMs` | 200 to 10 000 ms (default 2000). Java gets twice this, Python and R three times. |
+| `timeLimitMs` | 200 to 10 000 ms (default 2000). Java and Bash get twice this, Python and R three times. |
 | `memoryLimitMb` | 16 to 512 MB (default 256). |
 | `tests` | 1 to 30 tests (below). |
+| `files` | Text files that are there in every test (below). Students see them. |
 | `generators` | Up to 5 programs that write big test inputs (below). |
 | `solution` | The author's solution, in an allowed language. It must pass every test, and is never sent to students. |
 
@@ -56,6 +57,63 @@ Imported problems also have a `key` (`p-…`, stable: importing again updates th
 - Up to about 1 MB per test and 5 MB for all tests together.
 
 Write at least 5 tests that cover the edge cases: the smallest input, equal values, negatives, the largest size.
+
+## Files, arguments and scripts
+
+A problem can have files that every run finds in its folder:
+
+```json
+"files": [{"name": "data/students.txt", "content": "211001 John 8\n211002 Jane 9\n"}]
+```
+
+A test can have more around its input. Everything here is optional, and works in every language except R problems with checks:
+
+```json
+{
+  "input": "",
+  "setup": "mkdir source\necho a > source/file1.csv\necho b > source/notes.csv\nchmod o-r source/file1.csv",
+  "args": "source 'my folder'",
+  "files": [{"name": "limits.txt", "content": "10\n", "mode": "640"}],
+  "after": "cat statistics.txt; ls copied",
+  "output": "copied: 1\nnotes.csv\n",
+  "exitCode": 0,
+  "outputFiles": [{"name": "copied/notes.csv", "content": "b\n"}],
+  "hidden": false
+}
+```
+
+| Field | |
+|---|---|
+| `files` | Files only this test has. One with the name of a problem file replaces it. `mode` sets permissions (default 644). |
+| `setup` | Bash that runs first, in the program's folder. What it prints is ignored. If it ends with an error, the problem isn't accepted. |
+| `args` | Command-line arguments. Quotes work as in a shell; variables and `*` aren't expanded. |
+| `after` | Bash that runs after the program. What it prints is added to the program's output. |
+| `exitCode` | The exit code the program must end with. Without it: 0, and for Bash any. |
+| `outputFiles` | Files the program must make, compared like the output. |
+
+- They run in this order: files, `setup`, the program, `after`.
+- With an `exitCode` or `outputFiles`, `output` may be `""`; then what the program prints isn't compared.
+- Names are relative (`source/a.txt`), with letters, digits, spaces and `. _ -`. At most 20 files per problem and per test, 1 MB each, 10 output files, 20 000 characters per script. They count towards the 5 MB of all tests. Text only.
+- Students see all of this for visible tests and none of it for hidden ones. The problem's own `files` are always visible.
+
+In the creator these are under **Files, arguments and scripts** in each test, and **Fill expected outputs from my solution** fills in the output files too.
+
+## Bash problems
+
+Use `"allowed": ["bash"]` on its own. The script runs in an empty folder with the test's files; it is `../script.sh` there, so `ls` doesn't show it. Compare with `after` commands whose output is always the same: `ls`, `cat`, `stat -c %a file`, `find . | sort`; not dates, sizes on disk or process ids. What students can use is on [Shell scripts](../guide/shell).
+
+```json
+{
+  "courseId": "APS", "difficulty": "easy", "title": {"en": "Only the owner and the group"},
+  "statement": {"en": "Change the permissions of notes.txt so that only the owner and the group can read it, and nobody can write or run it."},
+  "allowed": ["bash"], "timeLimitMs": 1000, "memoryLimitMb": 64,
+  "tests": [
+    {"input": "", "setup": "touch notes.txt", "after": "stat -c %a notes.txt", "output": "440\n", "hidden": false},
+    {"input": "", "setup": "touch notes.txt; chmod 777 notes.txt", "after": "stat -c %a notes.txt", "output": "440\n", "hidden": true}
+  ],
+  "solution": {"language": "bash", "code": "chmod 440 notes.txt\n"}
+}
+```
 
 ## Generated tests
 

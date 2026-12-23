@@ -32,6 +32,7 @@ export default defineConfig({
                         {text: "Mock exams and review", link: "/guide/practice"},
                         {text: "Statistics", link: "/guide/statistics"},
                         {text: "Code problems", link: "/guide/code-problems"},
+                        {text: "Shell scripts", link: "/guide/shell"},
                         {text: "Playground", link: "/guide/playground"},
                         {text: "R console", link: "/guide/r"},
                         {text: "Settings", link: "/guide/settings"},

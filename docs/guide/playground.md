@@ -6,9 +6,9 @@ The **Playground** is for writing a program of your own, outside any problem or 
 
 ## What you can do
 
-- **Languages:** Java, Python, C++ and C, the same versions as on [code problems](./code-problems#languages).
+- **Languages:** Java, Python, C++, C and Bash, the same versions as on [code problems](./code-problems#languages).
 - **Run** runs the program once with what's in **Input for Run**. `Ctrl+Enter` runs it too.
-- **Visualize** runs it with the [SeisCode helpers](../seiscode/) and opens the pictures under the editor. There's no Check, because there are no tests.
+- **Visualize** runs it with the [SeisCode helpers](../seiscode/) and opens the pictures under the editor (Java, Python and C++). There's no Check, because there are no tests.
 - **Class diagram** draws the classes of a Java or Python program.
 - **Copy without Seis lines** copies your code with every helper line removed, ready for Moodle.
 
@@ -18,7 +18,7 @@ You can write code and open the examples without an account. To run anything, [l
 
 ## Examples
 
-**Examples…** loads a short program that shows one feature, such as SeisViz pointers, a binary search with a shaded range, the course's algorithms with `simulate`, Fibonacci calls as a tree, O(n²) against O(n), a deadlock, or a stream pipeline. If you have already written code in that language, you're asked before it is replaced.
+**Examples…** loads a short program that shows one feature, such as SeisViz pointers, a binary search with a shaded range, the course's algorithms with `simulate`, Fibonacci calls as a tree, O(n²) against O(n), a deadlock, a stream pipeline, or counting with `grep`, `awk` and `uniq`. If you have already written code in that language, you're asked before it is replaced.
 
 The examples are the quickest way to see what the helpers draw. Load one, press **Visualize**, then change it.
 
