@@ -27,6 +27,15 @@
 
 **Solve on paper** (mostly Mathematics 3). Work it out as at the exam, type your final numbers (checked automatically), then open the solution and tick the rubric. Some tasks have an **R panel** where you write and run R, as the exam asks.
 
+**Algorithm by hand** (artificial intelligence). Run a search on a graph, solve a game tree or a constraint problem, and answer by clicking the drawing.
+
+![A* on a graph: the nodes are numbered in the order they were clicked](/img/algorithm-search.png)
+
+- The box on top says which rules decide ties. Books differ here, so read it first.
+- When several things are asked, **Answer on the drawing** chooses which one your clicks go to.
+- You get part of the points for the first nodes of an order that are right, for each right value in a tree, and for each right domain. The rest is right or wrong.
+- **Step by step** shows the whole run: the frontier after every step, what alpha-beta cut and why, or which constraint removed each value. In Practice it appears after **Check**, in an exam in the review.
+
 **Information** (shown as **i**): text, data or rules for the next questions. Nothing to answer.
 
 ## Randomised questions

@@ -91,6 +91,7 @@ Every question has `type`, `question` and `points`, and optionally `negativePoin
 | `written` | a task solved on paper: `answers` (checked numbers), `solution`, `rubric` |
 | `diagram` | a UML drawing task: `kind`, `solution` (draw.io XML), `checklist` |
 | `web` | a web page task: `solution`, `tests`, `rubric` |
+| `algorithm` | a search, game tree or constraint problem done by hand: `task` ([reference](./reference/algorithms)) |
 
 Every field of every type, with examples: [Questions reference](./reference/questions), and for the three task types [diagram, written and web](./reference/tasks).
 

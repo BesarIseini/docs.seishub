@@ -92,6 +92,7 @@ export default defineConfig({
                     items: [
                         {text: "Questions", link: "/authors/reference/questions"},
                         {text: "Tasks: diagram, written, web", link: "/authors/reference/tasks"},
+                        {text: "Algorithms by hand", link: "/authors/reference/algorithms"},
                         {text: "Content blocks and charts", link: "/authors/reference/content"},
                     ],
                 },

@@ -146,3 +146,26 @@ For statistics courses an R problem can be graded by **checks** on the variables
 - `plots`: the code draws at least this many plots.
 
 Give the data in `starter` (`{"r": "x <- c(...)"}`) or in a hidden `setup`. Random numbers are the same for the student and the solution (`seed`, default 2026). Name every variable the checks use in the statement ("store the mean in `m`"). Only base R, `stats`, `stats4` and `BSDA` are available.
+
+## AI and machine learning problems
+
+`"environment": "ml"` runs the problem in a second Python with the libraries of the AI course. It needs `"allowed": ["python"]` on its own.
+
+| Library | Version |
+|---|---|
+| Python | 3.8 (no `match`, no `int \| None`) |
+| numpy, scipy, pandas | 1.24.4, 1.10.1, 2.0.3 |
+| scikit-learn | 1.3.2 |
+| matplotlib | 3.7.5 |
+| python-constraint | 1.4.0 |
+| pygad | 3.2.0 |
+| `searching_framework` | SeisHub's own module with the same names and behaviour as the course's |
+
+```json
+"allowed": ["python"], "environment": "ml", "timeLimitMs": 1000, "memoryLimitMb": 256
+```
+
+- Set `random_state` everywhere, and round what you print, so the output is always the same.
+- These programs get five times the time limit, because importing scikit-learn alone takes a second or two.
+- Give data as a [file of the problem](#files-arguments-and-scripts) or write it into the code.
+- **Visualize** isn't available for these problems.

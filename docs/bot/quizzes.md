@@ -47,7 +47,7 @@ Discord can show these question types:
 - **short text** and **numeric**, typed into a pop-up;
 - the parts of a **group**, asked one by one.
 
-Everything else stays on the website: code, diagrams, web pages, tasks solved on paper, randomised questions, information items, and questions whose options are pictures, that show video or audio, or that build on an earlier answer. The bot says how many questions were left out and why. **A quiz is offered only if at least half of its questions can be played.**
+Everything else stays on the website: code, diagrams, web pages, tasks solved on paper, algorithms by hand, randomised questions, information items, and questions whose options are pictures, that show video or audio, or that build on an earlier answer. The bot says how many questions were left out and why. **A quiz is offered only if at least half of its questions can be played.**
 
 Nothing is saved: results exist only in Discord, and a restart of the bot ends running quizzes. Play on [seishub.dev](https://seishub.dev) to keep your history and statistics.
 

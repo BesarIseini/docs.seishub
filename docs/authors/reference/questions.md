@@ -153,7 +153,7 @@ Fill the gaps in code. `language` (for highlighting), `template` with `[[0]]`, `
 
 ## group
 
-Several questions about one scenario: the group's `question` and `content` are shown once, its `questions` under it. Parts can be any of the types above (not code, info, diagram, written or web, and groups don't nest). A group is worth the sum of its parts, and its `vars` are shared by them.
+Several questions about one scenario: the group's `question` and `content` are shown once, its `questions` under it. Parts can be any of the types above (not code, info, diagram, written, web or algorithm, and groups don't nest). A group is worth the sum of its parts, and its `vars` are shared by them.
 
 ## code
 
@@ -169,4 +169,4 @@ Text for the questions after it, shown as **i**. No answer and no points: only `
 
 ## Tasks
 
-The self-graded tasks have pages of their own: [diagram, written and web](./tasks).
+The self-graded tasks have pages of their own: [diagram, written and web](./tasks). So do [algorithms by hand](./algorithms).
