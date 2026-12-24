@@ -12,6 +12,7 @@ The SeisCode helpers show what your program does. You add a few lines to your co
 | [SeisThreads](./seisthreads) | Threads, semaphores, locks, queues and pools on a timeline | ✓ | ✓ | |
 | [SeisStreams](./seisstreams) | What each step of a stream pipeline does, groups and Optional included | ✓ | | |
 | [Exceptions](./exceptions) | Every exception: where it was thrown, the methods it left and the catch that caught it | ✓ | ✓ | |
+| [SeisAITrace](./seisaitrace) | AI programs: search trees, constraint problems, decision trees, genetic algorithms | | ✓ | |
 | [Class diagram](./class-diagram) | A UML class diagram of your code, with the design patterns it looks like | ✓ | ✓ | |
 
 For worked examples, see the [tutorials](../tutorials/). To try the helpers outside a problem, use the [Playground](../guide/playground): its **Examples…** menu has a program for each one.

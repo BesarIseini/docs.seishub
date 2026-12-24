@@ -168,4 +168,4 @@ Give the data in `starter` (`{"r": "x <- c(...)"}`) or in a hidden `setup`. Rand
 - Set `random_state` everywhere, and round what you print, so the output is always the same.
 - These programs get five times the time limit, because importing scikit-learn alone takes a second or two.
 - Give data as a [file of the problem](#files-arguments-and-scripts) or write it into the code.
-- **Visualize** isn't available for these problems.
+- **Visualize** draws searches, constraint problems, models and genetic algorithms with nothing added to the code: see [SeisAITrace](../seiscode/seisaitrace). SeisViz, SeisTrace and SeisTime don't work in these programs.

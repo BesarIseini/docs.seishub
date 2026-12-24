@@ -53,6 +53,7 @@ export default defineConfig({
                         {text: "SeisThreads", link: "/seiscode/seisthreads"},
                         {text: "SeisStreams", link: "/seiscode/seisstreams"},
                         {text: "Exceptions", link: "/seiscode/exceptions"},
+                        {text: "SeisAITrace (AI programs)", link: "/seiscode/seisaitrace"},
                         {text: "Class diagram", link: "/seiscode/class-diagram"},
                     ],
                 },
