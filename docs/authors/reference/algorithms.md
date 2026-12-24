@@ -33,11 +33,12 @@ Books and courses break ties differently. The student sees the rules that hold:
 
 | Field | Default | Other choice |
 |---|---|---|
+| `search` | `graph`: a node is taken out once | `tree`: nothing is remembered, so a node can come up again on another way to it. FINKI's midterms ask for this. Not for `dls` and `ids`; use one-way edges, or the search can go in circles. |
 | `ties` | `alphabetical`: neighbours and equal values by name | `listed`: as the edges are listed, and first come first served |
 | `dfs` | `first`: the first neighbour is visited first | `last`: a stack filled in order, as in FINKI's `searching_framework` |
 | `goalTest` (BFS) | `expanded`: the goal is noticed when it's taken out of the queue | `generated`: as soon as it's reached |
 
-A node that was taken out is never taken out again. With a heuristic that isn't consistent, A* can therefore miss the cheapest path; the solution then says so.
+In a graph search, a node that was taken out is never taken out again. With a heuristic that isn't consistent, A* can therefore miss the cheapest path; the solution then says so.
 
 ## Game tree
 
@@ -64,10 +65,11 @@ A node that was taken out is never taken out again. With a heuristic that isn't 
 
 | Field | What it is |
 |---|---|
-| `constraints` | As on paper: `A != B`, `X < Y + 2`, `\|Q1 - Q2\| != 1`, `A = red`, `all_different(A, B, C)` |
+| `constraints` | As on paper: `A != B`, `X < Y + 2`, `\|Q1 - Q2\| != 1`, `A = red`, `all_different(A, B, C)`. For values like `X1` (runway X, slot 1): `number(A1) < number(A2)`, `name(A4) = Z` |
 | `assigned` | Values already given |
-| `method` | `forward` (forward checking from the given values), `ac3`, or `none` |
-| `asks` | `domains` (what is left after the method), `next` (the next variable by MRV, then degree), `order` (its values, least constraining first), `solution` (any that works is accepted) |
+| `method` | `unary` (only conditions on one variable), `forward` (forward checking from the given values), `ac3`, or `none` |
+| `mrvTies` | Equal in MRV: `degree` (default: more constraints first), or `alphabetical` (only the first by name is right) |
+| `asks` | `domains` (what is left after the method), `next` (the next variable by MRV), `order` (its values, least constraining first), `solution` (any that works is accepted) |
 
 ## Random numbers
 
