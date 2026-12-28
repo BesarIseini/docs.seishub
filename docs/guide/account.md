@@ -22,4 +22,6 @@ Without an account, everything except the above works, and your history is saved
 
 ## Privacy
 
+Your account stores which of the Discord servers connected to SeisHub you are in. It's checked when you log in and about once a day. SeisHub doesn't see your other servers. Deleting your account deletes this too.
+
 Under **Settings → Privacy** you can turn off **Share usage statistics**. Those statistics record which pages, courses and quizzes are opened, started and finished, so the site knows what to improve. They hold no IP address or device details, only a random id made by your browser, and your account when you're logged in.
