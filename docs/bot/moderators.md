@@ -2,7 +2,33 @@
 
 These commands need **Manage Server** (`/quiz stop` needs Manage Messages for a quiz someone else started). Dates are written `2027-01-18` or `18.01.2027`; times are Skopje time.
 
+## Adding SeisBot to a server
+
+1. Ask SeisHub's admin for the invite link, and open it with an account that has **Manage Server**.
+2. The server waits for approval. Until then only `/setup` is there, and it says so.
+3. The admin approves it, chooses its university and who may log in to SeisHub: every member (for invite-only servers) or members with a role. SeisBot then starts within seconds.
+4. Choose the channels with `/setup`, link your roles with `/course add`, and fill the calendar with `/calendar import`.
+
+```
+/setup show
+/setup channel what:Deadlines channel:#deadlines
+/setup off what:Deadlines
+```
+
+| `what` | Posts |
+|---|---|
+| Deadlines | New deadlines and their reminders |
+| Course news | COURSES posts of the courses on your `/course` list that have a `code` (FINKI servers) |
+| Faculty news | Faculty-wide COURSES announcements (FINKI servers) |
+| Verification log | Who verified with which name |
+
+SeisBot needs View Channel, Send Messages and Embed Links in those channels. Everything you set belongs to your server only. The main FINKI server has no `/setup`: its channels are set by SeisHub.
+
+If SeisBot is removed or the approval ends, your data is kept for when it comes back.
+
 ## Verification
+
+Only in servers where SeisHub's admin turned it on. SeisBot's role has to be **above** the role it gives, with Manage Roles and Manage Nicknames.
 
 | Command | |
 |---|---|
@@ -21,7 +47,7 @@ The course list links each **course role** to its full name and to the short nam
 /course remove course:…
 ```
 
-- `code` matches the start of the COURSES course name up to a separator (dash, slash, underscore, space), ignoring case and Cyrillic vs Latin: `Аипс`, `аипс` and `AIPS` all match `Аипс-2026/2027/Z-…`.
+- `code` matches the start of the COURSES course name up to a separator (dash, slash, underscore, space), ignoring case and Cyrillic vs Latin: `Аипс`, `аипс` and `AIPS` all match `Аипс-2026/2027/Z-…`. In every server but the main one, only news of courses on this list is posted.
 - Several codes, comma-separated: `code:CNS-AD, КМБ` (an English and a Macedonian course page, or a name that changed).
 - Running `/course add` again with the same role updates it; leaving `code` out keeps the codes, `code:-` clears them.
 - A course without a code still works for deadlines; its news just isn't pinged.

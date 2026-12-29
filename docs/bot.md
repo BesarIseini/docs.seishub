@@ -1,6 +1,6 @@
-# Discord bot
+# SeisBot
 
-The FINKI Discord server's bot plays SeisHub quizzes right in Discord.
+**SeisBot** plays SeisHub quizzes right in Discord.
 
 ## Playing quizzes
 

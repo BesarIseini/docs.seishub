@@ -1,6 +1,6 @@
-# Discord bot
+# SeisBot
 
-The FINKI Discord server has its own bot. Besides letting you into the server, it plays SeisHub quizzes and keeps track of the semester: exam weeks, colloquium rooms, deadlines and faculty news.
+SeisBot is SeisHub's Discord bot. It plays SeisHub quizzes in the connected servers and keeps track of the semester: exam weeks, colloquium rooms, deadlines and faculty news.
 
 | Command | What it does | Who sees the reply |
 |---|---|---|
@@ -13,12 +13,12 @@ The FINKI Discord server has its own bot. Besides letting you into the server, i
 | [`/schedule`](./semester#colloquium-schedule) | When and in which rooms a colloquium is | Only you |
 | [`/deadlines`](./semester#deadlines) | Upcoming course deadlines | Only you |
 
-Moderators have more commands to keep all of this up to date: see [For moderators](./moderators).
+Every server has its own calendar, schedule, deadlines and channels, filled in by its moderators: see [For moderators](./moderators). To get SeisBot into another server, see [Adding SeisBot](./moderators#adding-seisbot-to-a-server).
 
 ## Getting in
 
-New members only see `#verify`. Press **Verify** and type your **first name**; the bot sets it as your nickname and gives you the **Verified** role, which opens the rest of the server.
+This is for servers where SeisBot does the verification, like the main FINKI server. There, new members only see `#verify`. Press **Verify** and type your **first name**; the bot sets it as your nickname and gives you the **Verified** role, which opens the rest of the server.
 
 - Names can be in any script (Latin, Cyrillic, ë, ç…), with spaces, hyphens or apostrophes between parts. All-lowercase or all-caps names are capitalised for you; mixed case is kept as typed.
 - You can't change your nickname yourself afterwards. Ask a moderator if it's wrong.
-- Being verified is also what lets you [log in to SeisHub](../guide/account).
+- In these servers, being verified is also what lets you [log in to SeisHub](../guide/account).

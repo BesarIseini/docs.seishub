@@ -10,7 +10,7 @@ These commands answer only you, so you can use them in any channel.
 
 Shows the current **semester week**, the upcoming **colloquium weeks** and **exam sessions** with live countdowns, and the next **day off**. The countdowns are Discord timestamps: they show in your own language and stay current.
 
-The bot's status line shows the same at a glance, e.g. "Week 5 · Прва колоквиумска недела in 10 days", and "Day off" on non-working days.
+The bot's status line shows the same at a glance, e.g. "Week 5 · Прва колоквиумска недела in 10 days", and "Day off" on non-working days. Once several servers have a calendar, it points to `/quiz` instead, because a bot has one status for all servers.
 
 ## Colloquium schedule
 

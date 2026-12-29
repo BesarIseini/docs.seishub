@@ -16,7 +16,7 @@ export default defineConfig({
             {text: "SeisCode", link: "/seiscode/", activeMatch: "/seiscode/"},
             {text: "Tutorials", link: "/tutorials/", activeMatch: "/tutorials/"},
             {text: "For authors", link: "/authors/", activeMatch: "/authors/"},
-            {text: "Discord bot", link: "/bot/", activeMatch: "/bot/"},
+            {text: "SeisBot", link: "/bot/", activeMatch: "/bot/"},
             {text: "seishub.dev", link: "https://seishub.dev"},
         ],
 
@@ -100,7 +100,7 @@ export default defineConfig({
             ],
             "/bot/": [
                 {
-                    text: "Discord bot",
+                    text: "SeisBot",
                     items: [
                         {text: "Overview", link: "/bot/"},
                         {text: "Quizzes in Discord", link: "/bot/quizzes"},

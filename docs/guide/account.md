@@ -2,14 +2,23 @@
 
 ## Logging in
 
-SeisHub logs you in with **Discord**. Only **verified members of the FINKI Discord server** can log in. If the login says you aren't verified, verify yourself in the server first and log in again.
+SeisHub logs you in with **Discord**. You can log in if you're a member of at least one **Discord server connected to SeisHub**. Some of them ask you to verify first: if the login says you aren't verified, do that in the server and log in again.
 
-If you stop being a verified member, you are logged out automatically.
+You're logged out automatically once you're no longer a (verified) member of any of them. Leaving one server while you're still in another changes nothing. It's the same account whichever server you're in.
+
+## Your university
+
+Each connected server belongs to a university, and that decides which courses you see first. As soon as more than one university has courses, the homepage and the [Code page](./code-problems) have buttons for them:
+
+- Choose one or several; at least one stays on. Your choice is saved in your account, or in this browser if you aren't logged in.
+- Without an account you start with FINKI's courses.
+- It only changes what is listed. Every course stays open through its link, and **My courses**, your statistics and the daily review always keep everything.
+- A university can keep its courses out of other students' buttons. Then you see it only as a member of one of its servers.
 
 ## What an account does
 
 - **Sync:** your attempts, statistics, review queue, saved courses and mock exam presets follow you to every device.
-- **Code:** Run, Check and Visualize on code problems and in quizzes, and the R console, need a login. That keeps the code runner for FINKI students.
+- **Code:** Run, Check and Visualize on code problems and in quizzes, and the R console, need a login. That keeps the code runner for students of the connected servers.
 - **Locked material:** some courses or quizzes are open to logged-in users only. They show a **Log in** badge.
 - **Writing:** creating quizzes and problems, and reporting a question, need a login.
 
