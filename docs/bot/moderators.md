@@ -6,7 +6,7 @@ These commands need **Manage Server** (`/quiz stop` needs Manage Messages for a 
 
 1. Ask SeisHub's admin for the invite link, and open it with an account that has **Manage Server**.
 2. The server waits for approval. Until then only `/setup` is there, and it says so.
-3. The admin approves it, chooses its university and who may log in to SeisHub: every member (for invite-only servers) or members with a role. SeisBot then starts within seconds.
+3. The admin approves it, chooses its university (which also decides about the code runner) and who may log in to SeisHub: every member (for invite-only servers) or members with a role. SeisBot then starts within seconds.
 4. Choose the channels with `/setup`, link your roles with `/course add`, and fill the calendar with `/calendar import`.
 
 ```

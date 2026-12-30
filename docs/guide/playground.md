@@ -14,7 +14,7 @@ The **Playground** is for writing a program of your own, outside any problem or 
 
 Each language keeps its own code, saved **in this browser only**. Switching from Java to Python and back doesn't lose anything.
 
-You can write code and open the examples without an account. To run anything, [log in with Discord](./account). Each run gets 5 seconds and 256 MB, and Java gets twice the time. Python (AI) gets 10 seconds and 512 MB.
+You can write code and open the examples without an account. To run anything, [log in](./account). Each run gets 5 seconds and 256 MB, and Java gets twice the time. Python (AI) gets 10 seconds and 512 MB.
 
 ## Examples
 

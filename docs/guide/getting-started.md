@@ -24,7 +24,7 @@ Quizzes and problems marked **Official** come with SeisHub. **Community** ones a
 
 ## Do I need an account?
 
-No. You can take any quiz without one, and your history is saved in your browser. Logging in with Discord adds:
+No. You can take any quiz without one, and your history is saved in your browser. Logging in with Discord or your university email adds:
 
 - your history and statistics on every device;
 - running and checking code (code problems, code questions in quizzes, the R console);
